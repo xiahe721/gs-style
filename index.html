@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta
+      name="description"
+      content="GearSense 风格的前端空白外壳：侧边栏、顶部应用栏、主题切换器、页头与卡片。"
+    />
+    <title>应用模板 · GearSense 风格</title>
+    <script>
+      // 在 CSS 绘制前先落主题，避免深色用户看到浅色闪屏。
+      // 键名与 src/appearance.ts 的 STORAGE_KEY_THEME 保持一致。
+      (function () {
+        try {
+          var stored = localStorage.getItem("app-template.theme") || "auto";
+          var dark =
+            stored === "dark" ||
+            (stored === "auto" &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches);
+          document.documentElement.classList.add(
+            dark ? "mdui-theme-dark" : "mdui-theme-light",
+          );
+        } catch (error) {
+          document.documentElement.classList.add("mdui-theme-light");
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

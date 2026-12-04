@@ -1,0 +1,32 @@
+{
+  "name": "gearsense-frontend-template",
+  "private": true,
+  "version": "0.1.0",
+  "description": "GearSense 风格的空白前端外壳：React 18 + TypeScript + Vite + MDUI 2",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@mdui/icons": "^1.0.4",
+    "@tanstack/react-query": "^5.59.0",
+    "lucide-react": "^0.468.0",
+    "mdui": "^2.1.5",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^7.18.4"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "prettier": "^3.9.10",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.1"
+  }
+}
