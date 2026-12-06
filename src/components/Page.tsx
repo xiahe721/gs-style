@@ -6,8 +6,8 @@ import type { PageId } from "../app/navigation";
  * 页面骨架：一个 .page > .heading h2 加上卡片区域。
  *
  * 标题来自 navigation.ts，保证侧边栏、页头和滚动后的 app bar
- * 三处永远显示同一份文案。壳层的标题收起逻辑依赖
- * `.page > .heading h2` 这个选择器，请勿在页面里另起炉灶。
+ * 三处始终显示同一份文案。壳层的标题收起逻辑依赖
+ * `.page > .heading h2` 这个选择器，页头由 Page 统一生成，页面中不另行编写。
  */
 export function Page({
   page,

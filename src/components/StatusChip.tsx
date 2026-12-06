@@ -1,9 +1,9 @@
 export type StatusTone = "neutral" | "info" | "success" | "warning" | "danger";
 
 /**
- * 状态一律带文字，不只用颜色表达。圆点用于强化，不承担唯一语义。
+ * 状态始终带文字，不能只用颜色表达。圆点只用于强化，不作为唯一的语义信息。
  *
- * 颜色映射：
+ * 颜色对应关系：
  * - neutral → surface-container-high / on-surface-variant
  * - info    → primary-container / on-primary-container
  * - success → secondary-container / on-secondary-container

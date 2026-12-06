@@ -101,8 +101,8 @@ export function ThemeModeMenu({
 }
 
 /**
- * 空壳阶段没有认证；头像只是账户入口占位。
- * 接入登录后，用它替换为账户下拉菜单或直接链接到账户页。
+ * 模板没有认证，头像只作为账户入口的占位。
+ * 接入登录后，将它替换为账户下拉菜单，或直接链接到账户页。
  */
 export function AccountButton({ onOpen }: { onOpen: () => void }) {
   return (

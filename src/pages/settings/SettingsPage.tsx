@@ -37,7 +37,7 @@ export function SettingsPage({
   return (
     <Page
       page="settings"
-      description="设置页演示“同一份外观状态被多个入口共享”：右上角菜单与这里的控件读写同一个 App 状态，任何一处修改都会立即生效并持久化。"
+      description="设置页演示同一份外观状态如何被多个入口共用：右上角菜单和这里的控件读取、修改同一个 App 状态，任何一处修改都会立即生效并保存到 localStorage。"
     >
       <div className="grid">
         <Panel title="外观偏好">
@@ -119,7 +119,7 @@ export function SettingsPage({
             </div>
           </div>
           <Notice>
-            主题色只传给 MDUI 的 setColorScheme；页面和组件里不出现第二套色值。
+            主题色只传给 MDUI 的 setColorScheme，页面和组件中不出现第二套颜色值。
           </Notice>
         </Panel>
 
@@ -149,11 +149,11 @@ export function SettingsPage({
             </div>
             <div>
               <dt>设计令牌</dt>
-              <dd>全部取自 --mdui-color-* / shape / elevation / typescale</dd>
+              <dd>全部取自 --mdui-color-*、shape、elevation 和 typescale</dd>
             </div>
           </dl>
           <p className="muted">
-            复制模板后，把品牌名、副标题、文档地址集中改在 src/app/brand.ts。
+            复制模板后，把品牌名、副标题和文档地址集中修改在 src/app/brand.ts 中。
           </p>
         </Panel>
 
@@ -161,20 +161,20 @@ export function SettingsPage({
           <Panel title="接入现有应用">
             <div className="integration-grid">
               <div>
-                <h4>先接外壳，再换页面</h4>
+                <h4>先接入外壳，再替换页面</h4>
                 <ol className="step-list">
                   <li className="step-item">
                     <span className="step-index">1</span>
                     <div>
-                      <b>保持路由与深链接</b>
-                      <p>把既有路由映射到 NAV_ITEMS，先让侧边栏可用。</p>
+                      <b>保留路由和深链接</b>
+                      <p>把现有路由对应到 NAV_ITEMS，先让侧边栏可用。</p>
                     </div>
                   </li>
                   <li className="step-item">
                     <span className="step-index">2</span>
                     <div>
-                      <b>逐页替换页头与卡片</b>
-                      <p>页面只保留自己的查询、状态和内容区。</p>
+                      <b>逐页替换页头和卡片</b>
+                      <p>页面只保留自身的查询、状态和内容区域。</p>
                     </div>
                   </li>
                   <li className="step-item">
@@ -182,39 +182,38 @@ export function SettingsPage({
                     <div>
                       <b>清理硬编码颜色</b>
                       <p>
-                        把旧 CSS 颜色映射到 MDUI 语义 token，再删除重复外壳。
+                        把旧 CSS 颜色替换为 MDUI 语义 token，再删除重复外壳。
                       </p>
                     </div>
                   </li>
                 </ol>
               </div>
               <div>
-                <h4>必须保留的约束</h4>
+                <h4>必须保留的规则</h4>
                 <ul className="check-list">
                   <li>
                     <span>
                       <b>页面标题选择器</b>
                       <small>
-                        滚动收纳依赖 <code>.page &gt; .heading h2</code>。
+                        滚动时的标题显示依赖 <code>.page &gt; .heading h2</code>。
                       </small>
                     </span>
                   </li>
                   <li>
                     <span>
-                      <b>无闪烁主题初始化</b>
+                      <b>主题初始化不闪烁</b>
                       <small>在 React 挂载前调用 initializeAppearance。</small>
                     </span>
                   </li>
                   <li>
                     <span>
-                      <b>单一导航来源</b>
-                      <small>侧边栏、路由标题和 app bar 都读 NAV_ITEMS。</small>
+                      <b>导航只有一个来源</b>
+                      <small>侧边栏、路由标题和 app bar 都从 NAV_ITEMS 读取。</small>
                     </span>
                   </li>
                 </ul>
                 <Notice tone="info">
-                  详细步骤见 docs/adoption.md；不要把业务查询写进 shell 或
-                  components。
+                  详细步骤见 docs/adoption.md，业务查询保留在页面或 feature 中，不写入 shell 或 components。
                 </Notice>
               </div>
             </div>

@@ -27,7 +27,7 @@ export const DEFAULT_APPEARANCE: Appearance = {
 };
 
 /**
- * 换一个应用时请一并改掉前缀，避免与同域下的旧应用串用偏好。
+ * 换一个应用时请同时修改前缀，避免与同域下的旧应用共用偏好。
  */
 const STORAGE_KEY_THEME = "app-template.theme";
 const STORAGE_KEY_COLOR = "app-template.color";
@@ -76,7 +76,7 @@ export function applyAppearance(appearance: Appearance) {
 }
 
 /**
- * 必须在 React 挂载前调用，避免首屏先亮后暗。
+ * 必须在 React 挂载前调用，避免首屏先显示浅色再变为深色。
  */
 export function initializeAppearance() {
   applyAppearance(readAppearance());

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 /**
- * 页面级卡片。外层必须是 mdui-card，样式通过 [classname~="panel"] 命中，
+ * 页面级卡片。外层必须是 mdui-card，样式通过 [classname~="panel"] 匹配，
  * 因为 React 18 会把自定义元素上的 className 写成 classname 属性。
  */
 export function Panel({

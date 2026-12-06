@@ -1,7 +1,7 @@
 import { createElement, useEffect, useRef } from "react";
 import type { ReactNode } from "react";
 
-/** 与 MduiSelect 同理：桥接 checked 属性与 change 事件。 */
+/** 与 MduiSelect 同理：转发 checked 属性和 change 事件。 */
 export function MduiSwitch({
   checked,
   onCheckedChange,

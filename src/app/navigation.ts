@@ -3,15 +3,15 @@ export type PageId = "overview" | "components" | "settings";
 export type NavItem = {
   id: PageId;
   label: string;
-  /** MDUI icon 名，用于 NavIcon 的白名单映射。 */
+  /** MDUI icon 名，用于 NavIcon 的图标名列表。 */
   icon: string;
   path: string;
-  /** 页面顶部大标题与滚动态 app bar 标题共用这一份文案。 */
+  /** 页面顶部大标题与滚动状态下的 app bar 标题共用这一份文案。 */
   title: string;
 };
 
 /**
- * 导航是唯一的路由与页面标题来源。新增页时先改这里，再补页面模块。
+ * 导航是唯一的路由与页面标题来源。新增页面时先修改这里，再添加页面模块。
  */
 export const NAV_ITEMS: NavItem[] = [
   {

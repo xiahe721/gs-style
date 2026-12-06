@@ -43,8 +43,8 @@ function TopBarActions({
 }
 
 /**
- * 应用外壳只负责“框架”：侧边栏、顶部应用栏、移动抽屉、主题入口。
- * 页面内容通过 children 注入，壳层不感知业务数据。
+ * 应用外壳只负责框架：侧边栏、顶部应用栏、移动抽屉和主题入口。
+ * 页面内容通过 children 传入，壳层不读取业务数据。
  */
 export function AppShell({
   page,
@@ -81,7 +81,7 @@ export function AppShell({
     toggleCollapse,
   } = chrome;
 
-  // 打开移动抽屉时把焦点送进抽屉，关闭后归还给菜单按钮。
+  // 打开移动抽屉时把焦点送进抽屉，关闭后返回菜单按钮。
   useEffect(() => {
     if (!drawerOpen) return;
     const previous =

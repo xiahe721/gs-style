@@ -34,7 +34,7 @@ function App() {
 
   function go(next: PageId) {
     navigate(pathForPage(next));
-    // 移动端点击当前页时路径不变，仍要主动收起抽屉。
+    // 移动端点击当前页时路由不变，仍要主动收起抽屉。
     chrome.closeDrawer();
   }
 

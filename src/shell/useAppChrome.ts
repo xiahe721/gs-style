@@ -7,7 +7,7 @@ function isMobileViewport() {
 }
 
 /**
- * 壳层交互状态：抽屉、折叠、滚动后的标题收纳。
+ * 壳层交互状态：抽屉、折叠、滚动时标题的显示。
  * 页面模块不应重复实现这些行为，也不需要知道断点数值。
  */
 export function useAppChrome(pathname: string) {
@@ -36,7 +36,7 @@ export function useAppChrome(pathname: string) {
         return;
       }
 
-      // 页头标题滚入 app bar 下方时逐渐透明，完全被遮住后换成 app bar 标题。
+      // 页头标题进入 app bar 下方时逐渐透明，完全被遮住后显示 app bar 标题。
       const titleRect = title.getBoundingClientRect();
       const appBarBottom = appBar.getBoundingClientRect().bottom;
       const height = Math.max(titleRect.height, 1);

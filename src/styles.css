@@ -4,12 +4,12 @@
    规则：
    1. 颜色、形状、阴影、动效、字体层级只引用 MDUI design token。
    2. 唯一允许的字面色值是 appearance.ts 中的主题色预设。
-   3. MDUI 是 Web Components；React 18 会把 className 写成 classname 属性，
+   3. MDUI 使用 Web Components，React 18 会把 className 写成 classname 属性，
       因此自定义元素上的样式类用 [classname~="..."] 命中。
    ========================================================================= */
 
 :root {
-  /* 间距尺：以 4px 为基线，与 GearSense 的 --gs-space-* 保持一致 */
+  /* 间距以 4px 为单位，与 GearSense 的 --gs-space-* 保持一致 */
   --gs-space-1: 4px;
   --gs-space-2: 8px;
   --gs-space-3: 12px;
@@ -27,7 +27,7 @@
   --gs-content-max-width: 1440px;
   --gs-page-gutter: clamp(20px, 4vw, 56px);
 
-  /* 形状覆盖：与现有应用的 8 / 12 / 16px 体系一致 */
+  /* 形状覆盖：与现有应用的 8 / 12 / 16px 取值一致 */
   --mdui-shape-corner-small: 0.5rem;
   --mdui-shape-corner-medium: 0.75rem;
   --mdui-shape-corner-large: 1rem;

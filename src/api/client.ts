@@ -5,7 +5,7 @@
  * - 序列化 JSON
  * - 把非 2xx 响应转换成带状态码的错误
  *
- * 模板里没有业务请求；页面接入后端时从这里出发，不要把 fetch 散落各处。
+ * 模板中没有业务请求，页面接入后端时统一从这里调用，避免在多个位置分别调用 fetch。
  */
 const API_BASE = import.meta.env.VITE_API_URL ?? "";
 
@@ -61,7 +61,7 @@ export async function request<T>(
       const payload = (await response.json()) as { detail?: string };
       detail = payload.detail ?? detail;
     } catch {
-      // 响应不是 JSON 时保留状态文本。
+      // 响应无法解析为 JSON 时保留状态文本。
     }
     throw new ApiError(
       response.status,

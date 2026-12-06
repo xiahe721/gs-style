@@ -16,7 +16,7 @@ export function ComponentsPage() {
   return (
     <Page
       page="components"
-      description="这些卡片不是业务页面，而是样式基线：复制其中的结构、密度和状态表达，再替换成真实数据。所有颜色都来自 MDUI design token。"
+      description="这些卡片展示样式和结构，不包含业务功能。可以复制其中的结构、密度和状态表达，再替换为真实数据。所有颜色都来自 MDUI design token。"
       actions={
         <mdui-button
           variant="outlined"
@@ -53,7 +53,7 @@ export function ComponentsPage() {
             </mdui-button-icon>
           </div>
           <p className="muted">
-            一屏只保留一个 filled 主操作；其余动作按优先级降级为 tonal、outlined
+            一屏只保留一个 filled 主操作，其余操作按优先级使用 tonal、outlined
             或 text。
           </p>
         </Panel>
@@ -83,8 +83,8 @@ export function ComponentsPage() {
             </div>
           </div>
           <p className="muted">
-            状态永远带文字，颜色只做强化。warning 使用 tertiary
-            语义色，而不是自定义黄色。
+            状态始终带文字，颜色只用于强化。warning 使用 tertiary
+            语义色，不使用自定义黄色。
           </p>
         </Panel>
 
@@ -109,7 +109,7 @@ export function ComponentsPage() {
             <div className="setting-row">
               <div className="setting-copy">
                 <b>完成后通知</b>
-                <span>演示受控开关与自定义元素事件桥接。</span>
+                <span>演示受控开关与自定义元素事件转发。</span>
               </div>
               <MduiSwitch
                 checked={notify}
@@ -120,8 +120,8 @@ export function ComponentsPage() {
             <mdui-checkbox checked>在摘要中包含统计信息</mdui-checkbox>
           </div>
           <p className="muted">
-            自定义元素内部事件不会自动变成 React 受控事件；select 与 switch 使用
-            components/ 下的桥接组件。
+            自定义元素内部事件不会自动变成 React 受控事件，select 和 switch 通过
+            components/ 下的组件转发事件。
           </p>
         </Panel>
 
@@ -159,7 +159,7 @@ export function ComponentsPage() {
             </div>
           </div>
           <p className="muted">
-            这六个色块全部引用 --mdui-color-*；切换主题或预设时无需改样式。
+            这六个色块都引用 --mdui-color-*，切换主题或预设时无需修改样式。
           </p>
         </Panel>
 
@@ -172,11 +172,11 @@ export function ComponentsPage() {
               <b>成功：</b>已保存到本地偏好。
             </Notice>
             <Notice tone="warning">
-              <b>注意：</b>warning 在 MDUI 中没有独立 token，使用 tertiary
-              表达。
+              <b>注意：</b>MDUI 没有独立的 warning token，warning 使用 tertiary
+              表示。
             </Notice>
             <Notice tone="error">
-              <b>错误：</b>请求失败时，错误信息要贴近触发它的控件。
+              <b>错误：</b>请求失败时，错误信息应显示在触发它的控件附近。
             </Notice>
           </div>
           <div className="progress-list spaced-top">
@@ -213,7 +213,7 @@ export function ComponentsPage() {
             </div>
             <div className="type-row">
               <p className="type-body">
-                正文使用系统字体，行高 1.6；一段话控制在 2–3 行。
+                正文使用无衬线字体，行高 1.6，一段话控制在 2–3 行。
               </p>
               <code>body · 0.95rem</code>
             </div>
@@ -240,7 +240,7 @@ export function ComponentsPage() {
                 <tbody>
                   <tr>
                     <td>shell</td>
-                    <td>抽屉、app bar、主题菜单、滚动标题</td>
+                    <td>抽屉、app bar、主题菜单、滚动时标题的显示</td>
                     <td>无业务请求</td>
                     <td>
                       <StatusChip tone="success">已就绪</StatusChip>
@@ -249,23 +249,23 @@ export function ComponentsPage() {
                   <tr>
                     <td>pages</td>
                     <td>页头、查询、局部状态、卡片组合</td>
-                    <td>页面自己的 query</td>
+                    <td>页面自身的 query</td>
                     <td>
                       <StatusChip tone="info">可扩展</StatusChip>
                     </td>
                   </tr>
                   <tr>
                     <td>components</td>
-                    <td>纯展示原语：Panel、Stat、Notice…</td>
-                    <td>不取数、不读 session</td>
+                    <td>基础展示组件：Panel、Stat、Notice…</td>
+                    <td>不请求数据、不读取 session</td>
                     <td>
                       <StatusChip tone="success">稳定</StatusChip>
                     </td>
                   </tr>
                   <tr>
                     <td>features</td>
-                    <td>跨页面的独立切片（可选）</td>
-                    <td>可用 api client，不碰页面</td>
+                    <td>跨页面的独立功能（可选）</td>
+                    <td>可以使用 API 客户端，不导入页面</td>
                     <td>
                       <StatusChip tone="neutral">按需</StatusChip>
                     </td>
@@ -274,7 +274,7 @@ export function ComponentsPage() {
               </table>
             </div>
             <p className="muted">
-              窄屏保留最小列宽并横向滚动，不把表格压成每格一个字符。
+              窄屏保留最小列宽并横向滚动，不把表格压缩到每格只能显示一个字符。
             </p>
           </Panel>
         </div>
@@ -283,7 +283,7 @@ export function ComponentsPage() {
           <Panel title="空状态">
             <EmptyState
               title="还没有内容"
-              description="空状态要说明“为什么空”和“下一步做什么”。模板不渲染假数据，也不隐藏空状态的视觉。"
+              description="空状态应说明为空的原因和下一步操作。模板不渲染假数据，也不隐藏空状态。"
             />
           </Panel>
         </div>
@@ -292,8 +292,8 @@ export function ComponentsPage() {
       <div className="gallery-footnote">
         <Check size={16} aria-hidden="true" />
         <span>
-          组件示例只展示样式与结构；交互逻辑请留在页面或 feature
-          层，不要把业务写进 components/。
+          组件示例只展示样式和结构，交互逻辑和业务代码放在页面或 feature
+          中，不写入 components/。
         </span>
       </div>
     </Page>
